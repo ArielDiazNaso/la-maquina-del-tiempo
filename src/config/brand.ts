@@ -33,8 +33,9 @@ export const BRAND = {
     sunday: "Domingos: Cerrado",
   },
 
-  /** WhatsApp de contacto */
-  whatsappNumber: "5492230000000", // Código de área Mar del Plata (223)
+  /** WhatsApp de contacto real de Gustavo */
+  whatsappNumber: "5492235997500", // +54 9 2235 99-7500
+  whatsappDisplay: "+54 9 223 599-7500",
 
   /** Mensaje inicial sugerido */
   whatsappMessage:

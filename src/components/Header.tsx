@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BRAND, whatsappHref } from "@/config/brand";
 
 const NAV_LINKS = [
-  { href: "#servicios", label: "Servicios & Taller" },
+  { href: "#servicios", label: "Servicios" },
   { href: "#coleccion", label: "Colección" },
   { href: "#local", label: "El Local" },
   { href: "#reseñas", label: "Reseñas (4.9 ⭐)" },
@@ -37,8 +37,8 @@ export default function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-obsidian/95 backdrop-blur-md border-b border-brass/20 shadow-lg shadow-black/50"
-            : "bg-transparent"
+            ? "bg-obsidian/95 backdrop-blur-md border-b border-brass/20 shadow-xl shadow-black/80"
+            : "bg-gradient-to-b from-black/80 via-black/40 to-transparent"
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -48,12 +48,10 @@ export default function Header() {
             className="flex flex-col leading-none group"
             aria-label={`${BRAND.name} — inicio`}
           >
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-brass text-[10px] tracking-[0.25em] uppercase opacity-80">
-                Relojería · Taller · Galería Luro
-              </span>
-            </div>
-            <span className="font-serif text-parchment text-lg sm:text-xl font-semibold tracking-tight group-hover:text-brass transition-colors duration-200">
+            <span className="font-serif text-brass text-[10px] tracking-[0.25em] uppercase font-semibold drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+              Relojería · Galería Luro
+            </span>
+            <span className="font-serif text-parchment text-lg sm:text-xl font-bold tracking-tight group-hover:text-brass transition-colors duration-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               {BRAND.name}
             </span>
           </Link>
@@ -64,7 +62,7 @@ export default function Header() {
               <a
                 key={l.href}
                 href={l.href}
-                className="text-xs lg:text-sm text-parchment/80 hover:text-brass transition-colors duration-200 tracking-wide font-sans font-medium"
+                className="text-xs lg:text-sm text-parchment/85 hover:text-brass transition-colors duration-200 tracking-wide font-sans font-medium drop-shadow-sm"
               >
                 {l.label}
               </a>
@@ -73,10 +71,10 @@ export default function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-1.5 bg-brass text-obsidian text-xs lg:text-sm font-bold px-4 py-2 rounded-full hover:bg-brass-light transition-all duration-200 min-h-[42px] shadow-sm shadow-brass/20"
+              className="ml-2 inline-flex items-center gap-1.5 bg-brass text-obsidian text-xs lg:text-sm font-bold px-4 py-2 rounded-full hover:bg-brass-light transition-all duration-200 min-h-[42px] shadow-lg shadow-black/40"
             >
               <WhatsAppIcon />
-              Consultar a Gustavo
+              Consultar
             </a>
           </nav>
 
@@ -87,7 +85,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Contactar por WhatsApp"
-              className="inline-flex items-center gap-1 bg-brass text-obsidian text-xs font-bold px-3 py-2 rounded-full min-h-[44px] hover:bg-brass-light transition-colors"
+              className="inline-flex items-center gap-1.5 bg-brass text-obsidian text-xs font-bold px-3.5 py-2 rounded-full min-h-[44px] hover:bg-brass-light transition-colors shadow-md shadow-black/50"
             >
               <WhatsAppIcon size={15} />
               WhatsApp
@@ -96,7 +94,7 @@ export default function Header() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={menuOpen}
-              className="w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-full text-parchment hover:text-brass transition-colors min-h-[44px] min-w-[44px]"
+              className="w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-full text-parchment bg-black/40 border border-white/10 hover:text-brass transition-colors min-h-[44px] min-w-[44px]"
             >
               <span
                 className={`block w-5 h-0.5 bg-current transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`}
@@ -117,13 +115,13 @@ export default function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
-        className={`fixed inset-0 z-40 md:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 md:hidden transition-opacity duration-300 ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
         {/* Backdrop */}
         <div
-          className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+          className="absolute inset-0 bg-black/85 backdrop-blur-md"
           onClick={closeMenu}
           aria-hidden="true"
         />
@@ -135,7 +133,7 @@ export default function Header() {
           }`}
         >
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-brass/70 px-2 mb-2">
+            <span className="text-[11px] font-sans uppercase tracking-[0.2em] text-brass/70 px-2 mb-2 font-semibold">
               Navegación
             </span>
             {NAV_LINKS.map((l) => (
@@ -143,7 +141,7 @@ export default function Header() {
                 key={l.href}
                 href={l.href}
                 onClick={closeMenu}
-                className="text-parchment/80 hover:text-brass font-serif text-xl py-3 px-2 border-b border-white/5 transition-colors duration-200"
+                className="text-parchment/85 hover:text-brass font-serif text-xl py-3 px-2 border-b border-white/5 transition-colors duration-200"
               >
                 {l.label}
               </a>
@@ -153,14 +151,15 @@ export default function Header() {
           <div className="mt-auto space-y-4 pt-6 border-t border-white/10">
             <div className="bg-zinc-900/70 p-3 rounded-xl border border-white/5">
               <p className="text-xs text-brass font-semibold mb-0.5">Galería Luro · Local 8</p>
-              <p className="text-[11px] text-parchment/60">Mar del Plata · Atención en el acto</p>
+              <p className="text-[11px] text-parchment/60">Mar del Plata · Trabajo a la vista</p>
+              <p className="text-[11px] text-brass-light font-mono mt-1">{BRAND.whatsappDisplay}</p>
             </div>
 
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full bg-brass text-obsidian font-bold py-3.5 rounded-xl min-h-[50px] text-sm hover:bg-brass-light transition-colors shadow-md shadow-brass/20"
+              className="flex items-center justify-center gap-2 w-full bg-brass text-obsidian font-bold py-3.5 rounded-xl min-h-[50px] text-sm hover:bg-brass-light transition-colors shadow-lg shadow-black/50"
             >
               <WhatsAppIcon size={18} />
               Consultar por WhatsApp
