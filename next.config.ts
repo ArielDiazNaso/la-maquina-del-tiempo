@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,11 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // Local images from /public are always allowed.
+    // Add remote domains here if you later use a CDN:
+    // remotePatterns: [{ protocol: "https", hostname: "your-cdn.com" }],
   },
 };
 

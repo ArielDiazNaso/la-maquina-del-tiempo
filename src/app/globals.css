@@ -1,26 +1,134 @@
+/* ============================================================
+   La Máquina del Tiempo — Global Styles
+   Tailwind CSS v4 with @theme tokens
+   ============================================================ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Design Token System ──────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Georgia", ui-serif, serif;
+
+  /* Brand Palette — Obsidian & Brass */
+  --color-obsidian:      #0E0D0B;
+  --color-brass:         #C9A84C;
+  --color-brass-light:   #E2C87A;
+  --color-brass-dark:    #9B7A32;
+  --color-parchment:     #F2EBD9;
+  --color-parchment-dark:#EDE4CE;
+  --color-ink:           #1A1710;
+
+  /* Spacing scale base */
+  --spacing: 0.25rem;
+
+  /* Border radius */
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── CSS Custom Properties (runtime, non-Tailwind) ──────── */
+:root {
+  /* Smooth scrolling offset for fixed header (56px) */
+  scroll-padding-top: 4rem;
+}
+
+/* ── Base Resets ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-obsidian);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  /* Prevent horizontal overflow on mobile */
+  overflow-x: hidden;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Tabular numerals for years, specs, prices */
+.tabular-nums,
+[data-tabular],
+time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ── Focus Styles ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Selection ───────────────────────────────────────────── */
+::selection {
+  background-color: rgba(201, 168, 76, 0.3);
+  color: var(--color-parchment);
+}
+
+/* ── Scrollbar (desktop Webkit) ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.55);
+}
+
+/* ── Horizontal scroll snap utilities ────────────────────── */
+.snap-x {
+  -ms-overflow-style: none;  /* IE */
+  scrollbar-width: none;     /* Firefox */
+}
+.snap-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Print ───────────────────────────────────────────────── */
+@media print {
+  header, footer, nav, button {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
 }
